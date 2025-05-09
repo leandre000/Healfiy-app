@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  Image,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -23,7 +22,8 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = () => {
-    // TODO: Implement login logic
+    // TODO: Implement actual login logic
+    // For now, we'll just navigate to the tabs layout
     router.replace("/(tabs)");
   };
 
@@ -39,10 +39,9 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.header}>
-            <Image
-              source={require("../../assets/images/logo.png")}
-              style={styles.logo}
-            />
+            <View style={styles.logoContainer}>
+              <Ionicons name="medkit" size={48} color={COLORS.primary} />
+            </View>
             <Text style={styles.title}>Welcome Back!</Text>
             <Text style={styles.subtitle}>
               Sign in to continue your healthcare journey
@@ -138,7 +137,7 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
+            <Text style={styles.footerText}>Don&apos;t have an account? </Text>
             <Link href="/signup" asChild>
               <TouchableOpacity>
                 <Text style={styles.signupText}>Sign Up</Text>
@@ -168,10 +167,16 @@ const styles = StyleSheet.create({
     marginTop: 40,
     marginBottom: 40,
   },
-  logo: {
+  logoContainer: {
     width: 100,
     height: 100,
+    borderRadius: 50,
+    backgroundColor: COLORS.white,
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 20,
+    boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+    elevation: 2,
   },
   title: {
     fontSize: 28,

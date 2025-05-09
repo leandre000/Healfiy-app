@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { Link, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  Image,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -43,10 +42,9 @@ export default function SignupScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={styles.header}>
-            <Image
-              source={require("../../assets/images/logo.png")}
-              style={styles.logo}
-            />
+            <View style={styles.logoContainer}>
+              <Ionicons name="medkit" size={48} color={COLORS.primary} />
+            </View>
             <Text style={styles.title}>Create Account</Text>
             <Text style={styles.subtitle}>
               Join us to start your healthcare journey
@@ -264,10 +262,16 @@ const styles = StyleSheet.create({
     marginTop: 40,
     marginBottom: 40,
   },
-  logo: {
+  logoContainer: {
     width: 100,
     height: 100,
+    borderRadius: 50,
+    backgroundColor: COLORS.white,
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 20,
+    boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
+    elevation: 2,
   },
   title: {
     fontSize: 28,

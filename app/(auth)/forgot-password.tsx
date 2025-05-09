@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
-  Image,
   KeyboardAvoidingView,
   Platform,
   SafeAreaView,
@@ -19,11 +18,10 @@ import { COLORS } from "../../constants/theme";
 export default function ForgotPasswordScreen() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = () => {
-    // TODO: Implement password reset logic
-    setIsSubmitted(true);
+    setSubmitted(true);
   };
 
   return (
@@ -45,19 +43,17 @@ export default function ForgotPasswordScreen() {
           </TouchableOpacity>
 
           <View style={styles.header}>
-            <Image
-              source={require("../../assets/images/logo.png")}
-              style={styles.logo}
-            />
-            <Text style={styles.title}>Forgot Password?</Text>
+            <View style={styles.logoContainer}>
+              <Ionicons name="medkit" size={48} color={COLORS.primary} />
+            </View>
+            <Text style={styles.title}>Reset Password</Text>
             <Text style={styles.subtitle}>
-              {isSubmitted
-                ? "Check your email for reset instructions"
-                : "Enter your email to reset your password"}
+              Enter your email address and we&apos;ll send you instructions to
+              reset your password
             </Text>
           </View>
 
-          {!isSubmitted ? (
+          {!submitted ? (
             <View style={styles.form}>
               <View style={styles.inputContainer}>
                 <Ionicons
@@ -86,13 +82,17 @@ export default function ForgotPasswordScreen() {
             </View>
           ) : (
             <View style={styles.successContainer}>
-              <View style={styles.successIcon}>
-                <Ionicons name="checkmark" size={48} color={COLORS.white} />
+              <View style={styles.checkmarkContainer}>
+                <Ionicons
+                  name="checkmark-circle"
+                  size={64}
+                  color={COLORS.primary}
+                />
               </View>
+              <Text style={styles.successTitle}>Check Your Email</Text>
               <Text style={styles.successText}>
-                We've sent password reset instructions to your email address.
-                Please check your inbox and follow the link to reset your
-                password.
+                We&apos;ve sent password reset instructions to your email
+                address
               </Text>
               <TouchableOpacity
                 style={styles.backToLoginButton}
@@ -121,25 +121,23 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    marginTop: 20,
+    marginBottom: 20,
+  },
+  header: {
+    alignItems: "center",
+    marginBottom: 40,
+  },
+  logoContainer: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
     backgroundColor: COLORS.white,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: 20,
     boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
     elevation: 2,
-  },
-  header: {
-    alignItems: "center",
-    marginTop: 20,
-    marginBottom: 40,
-  },
-  logo: {
-    width: 80,
-    height: 80,
-    marginBottom: 20,
   },
   title: {
     fontSize: 28,
@@ -194,21 +192,21 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 20,
   },
-  successIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: COLORS.success,
-    justifyContent: "center",
-    alignItems: "center",
+  checkmarkContainer: {
     marginBottom: 24,
+  },
+  successTitle: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: COLORS.textPrimary,
+    marginBottom: 12,
+    fontFamily: "SpaceMono",
   },
   successText: {
     fontSize: 16,
     color: COLORS.textSecondary,
     textAlign: "center",
     marginBottom: 32,
-    lineHeight: 24,
     fontFamily: "SpaceMono",
   },
   backToLoginButton: {
